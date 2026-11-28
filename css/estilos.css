@@ -46,7 +46,7 @@ body{
   /* degradado dorado de la tarjeta, un punto más oscuro para que se lea bien sobre blanco */
   --oro-grad:linear-gradient(175deg,#c08d2e 0%,#9c6e18 45%,#76510f 80%,#a97c26 100%);
   --titulo:'Ephesis', cursive;           /* misma tipografía de siempre */
-  --mensaje:'Imperial Script', cursive;
+  --mensaje:'Rouge Script', cursive;
   --foco:#5B3F8C;
 }
 main{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:4rem 1.25rem 0}
