@@ -91,7 +91,7 @@ main{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:4rem 1.25
 .fecha span + span{border-left:1.5px solid #d9b25e}
 .hora-grande{margin-top:.75rem;font-size:max(1rem,4.4cqw)!important;letter-spacing:.05em}
 
-.mensaje{font-family:var(--mensaje);font-size:max(1.25rem,5.8cqw)!important;line-height:1.45!important;max-width:30ch;padding:0 3cqw;text-wrap:pretty}
+.mensaje{font-family:var(--mensaje);font-size:max(1.375rem,6.38cqw)!important;line-height:1.45!important;max-width:30ch;padding:0 3cqw;text-wrap:pretty}
 
 .cuenta{display:flex;justify-content:center;gap:2cqw;width:100%;margin-top:.4rem}
 .cuenta div{flex:1;max-width:19cqw;padding:2.6cqw .5cqw;border-radius:50% 50% 8px 8px;border:1.5px solid #d9b25e;background:#fffaf0}
