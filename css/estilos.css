@@ -42,9 +42,9 @@ body{
 /* ====== INVITACIÓN ====== */
 :root{
   --oro-claro:#F6DC97;
-  --oro-texto:#7F5A17;   /* dorado oscuro: contraste 6:1 sobre blanco */
+  --oro-texto:#A06D0C;   /* dorado vivo: contraste 4.5:1 sobre blanco */
   /* degradado dorado de la tarjeta, un punto más oscuro para que se lea bien sobre blanco */
-  --oro-grad:linear-gradient(175deg,#c08d2e 0%,#9c6e18 45%,#76510f 80%,#a97c26 100%);
+  --oro-grad:linear-gradient(175deg,#d9a222 0%,#b98310 45%,#946508 80%,#cc981f 100%);
   --titulo:'Ephesis', cursive;           /* misma tipografía de siempre */
   --mensaje:'Rouge Script', cursive;
   --foco:#5B3F8C;
