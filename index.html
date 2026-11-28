@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mis XV · Anny Sofía</title>
+<meta name="description" content="Invitación a los XV años de Anny Sofía · martes 29 de diciembre de 2026, 8:00 p. m.">
+<meta name="theme-color" content="#2A1F45">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ephesis&family=Imperial+Script&family=Tenor+Sans&display=swap" rel="stylesheet">
+<!-- imágenes de la tarjeta: se empiezan a bajar mientras se ve la entrada del farol -->
+<link rel="preload" as="image" href="assets/flores/flores-atlas.webp" type="image/webp">
+<link rel="preload" as="image" href="assets/nubes/nube-capa1-fondo.webp" type="image/webp">
+<link rel="stylesheet" href="css/entrada-farol.css">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<div class="cielo" id="cielo" aria-hidden="true"><canvas id="lienzoCielo"></canvas></div>
+
+<!-- INVITACIÓN: un solo contenedor; js/tarjeta-acuarela.js le pone los lienzos
+     (nubes arriba, enredaderas a los lados y la torre abajo junto a la confirmación) -->
+<main id="invitacion">
+
+  <article class="tarjeta">
+    <div class="contenido">
+
+      <!-- mensaje -->
+      <section class="seccion">
+        <p class="mensaje">Hace quince años comenzó la historia más hermosa de mi vida. Un camino lleno de amor, sonrisas, aprendizajes y momentos inolvidables que han dado forma a la persona que soy. Hoy con el corazón lleno de ilusión, dejo atrás mi infancia para dar la bienvenida a una nueva etapa llena de sueños, esperanza y nuevas aventuras…</p>
+      </section>
+
+      <div class="separador" aria-hidden="true"></div>
+
+      <!-- principal -->
+      <section class="seccion hero">
+        <p>Mis XV años</p>
+        <h1 class="script">Anny<br>Sofía</h1>
+        <div class="fecha" role="img" aria-label="Martes 29 de diciembre de 2026">
+          <span class="oro" aria-hidden="true">MAR</span><span class="oro" aria-hidden="true">29</span><span class="oro" aria-hidden="true">DIC</span><span class="oro" aria-hidden="true">2026</span>
+        </div>
+        <p class="hora-grande">8:00 p. m.</p>
+      </section>
+
+      <div class="separador" aria-hidden="true"></div>
+
+      <!-- cuenta regresiva (la fecha se cambia en js/main.js) -->
+      <section class="seccion">
+        <h2 class="script titulo">Faltan</h2>
+        <div class="cuenta" role="timer" aria-label="Tiempo que falta para la fiesta">
+          <div><b id="d" class="oro">00</b><small>días</small></div>
+          <div><b id="h" class="oro">00</b><small>horas</small></div>
+          <div><b id="m" class="oro">00</b><small>min</small></div>
+          <div><b id="s" class="oro">00</b><small>seg</small></div>
+        </div>
+        <div class="agendar">
+          <p>Guárdalo en tu calendario</p>
+          <a class="boton" id="btnCalendario" href="evento-xv-anny-sofia.ics">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M12 12.5v5M9.5 15h5"/></svg>
+            Agregar al calendario
+          </a>
+        </div>
+      </section>
+
+      <div class="separador" aria-hidden="true"></div>
+
+      <!-- lugar -->
+      <section class="seccion lugar">
+        <h2 class="script titulo">Te espero en</h2>
+        <h3 class="oro">Centro Recreacional Oasis Park</h3>
+        <p class="hora">8:00 p. m.</p>
+        <p>Detrás del estadio de béisbol<br>barrio El Recreo, María La Baja</p>
+        <a class="boton" href="https://www.google.com/maps/search/?api=1&amp;query=Oasis+Park+Mar%C3%ADa+La+Baja+Bol%C3%ADvar" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          Ver en el mapa
+        </a>
+      </section>
+
+      <div class="separador" aria-hidden="true"></div>
+
+      <!-- vestimenta y regalos -->
+      <section class="seccion detalles">
+        <div class="detalle">
+          <span class="detalle-icono" aria-hidden="true">
+            <i class="ico-ropa ico-vestido"></i>
+            <i class="ico-ropa ico-traje"></i>
+          </span>
+          <h3 class="oro">Vestimenta</h3>
+          <p>Formal elegante</p>
+        </div>
+        <div class="detalle">
+          <span class="detalle-icono muestras" aria-hidden="true">
+            <span style="--c:linear-gradient(135deg,#d9c3ef,#a98bd1)"></span>
+            <span style="--c:linear-gradient(135deg,#fbe7a6,#d4a23a,#a8761c)"></span>
+            <span style="--c:linear-gradient(135deg,#f4f5f7,#b9bcc4,#8c9099)"></span>
+          </span>
+          <h3 class="oro">Colores reservados</h3>
+          <p>Lila, dorado y plata</p>
+        </div>
+        <div class="detalle">
+          <span class="detalle-icono" aria-hidden="true">
+            <i class="ico-ropa ico-sobre"></i>
+          </span>
+          <h3 class="oro">Regalos</h3>
+          <p>Lluvia de sobres</p>
+        </div>
+      </section>
+
+      <div class="separador" aria-hidden="true"></div>
+
+      <!-- aviso -->
+      <section class="seccion">
+        <p class="aviso">Con cariño, les informamos que no contaremos con espacio para niños en esta celebración. Agradecemos su comprensión.</p>
+      </section>
+
+      <!-- confirmar: a la izquierda de la torre (el número está en js/main.js) -->
+      <section class="seccion final">
+        <h2 class="script titulo">¿Me acompañas?</h2>
+        <p>Confirma tu asistencia</p>
+        <a class="boton" id="btnWhatsapp" href="https://wa.me/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+          Confirmar por WhatsApp
+        </a>
+      </section>
+
+    </div>
+  </article>
+
+  <footer class="pie">
+    <p class="pie-nombre">Anny Sofía</p>
+    <p class="pie-fecha">29 · 12 · 2026</p>
+  </footer>
+</main>
+
+<button class="musica" id="musica" aria-label="Pausar o reanudar la música" aria-pressed="false">♫</button>
+<!-- La canción: cambia el archivo assets/cancion.mp3 (o la ruta de aquí) -->
+<audio id="audio" src="assets/cancion.mp3" loop></audio>
+
+<script src="js/tarjeta-acuarela.js"></script>
+<script src="js/main.js"></script>
+<!-- ENTRADA: toca el farol → se enciende → su luz cubre la pantalla → aparece la invitación -->
+<script src="js/entrada-farol.js"></script>
+<script>
+  EntradaFarol.iniciar({
+    invitacion: '#invitacion',
+    nombre: 'Anny Sofía',
+    subtitulo: 'MIS XV AÑOS',
+    // en el mismo toque del farol: el celular solo permite música y giroscopio después de un toque
+    alTocar: () => {
+      TarjetaAcuarela.activarMovimiento();          // permiso del giroscopio en iPhone (va primero)
+      document.getElementById('audio').play().catch(() => {});
+    },
+    // cuando la invitación ya está visible
+    alTerminar: () => {
+      document.getElementById('musica').classList.add('visible');
+      TarjetaAcuarela.encender();                   // empiezan a moverse las nubes, flores y la chica
+    },
+  });
+</script>
+</body>
+</html>

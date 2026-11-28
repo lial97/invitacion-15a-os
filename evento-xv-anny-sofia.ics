@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Invitacion XV Anny Sofia//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:xv-anny-sofia-20261229@invitacion
+DTSTAMP:20261126T000000Z
+DTSTART:20261230T010000Z
+DTEND:20261230T070000Z
+SUMMARY:Mis XV años · Anny Sofía
+LOCATION:Centro Recreacional Oasis Park\, barrio El Recreo\, María La Baja
+DESCRIPTION:Detrás del estadio de béisbol.\nVestimenta: formal elegante.\nR
+ egalos: lluvia de sobres.
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Mañana son los XV de Anny Sofía
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:En 2 horas: XV de Anny Sofía
+END:VALARM
+END:VEVENT
+END:VCALENDAR

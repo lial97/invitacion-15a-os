@@ -1,0 +1,160 @@
+/* ====== PALETA ====== */
+:root{
+  --noche:   #2A1F45;  /* cielo de los faroles */
+  --torre:   #6B4E9B;  /* morado principal */
+  --lavanda: #C9B6E4;  /* morado suave */
+  --farol:   #E8B04A;  /* dorado de las linternas */
+  --flor:    #F2A7B8;  /* rosa de las flores */
+  --tinta:   #3B2D57;  /* texto */
+  --script: 'Ephesis', cursive;
+  --serif: 'Tenor Sans', 'Helvetica Neue', sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+html{background:var(--noche)}
+body{
+  font-family:var(--serif);
+  color:var(--tinta);
+  background:#050818;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ====== CIELO ESTRELLADO Y LAGO ====== */
+.cielo{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none;overflow:hidden;--hz:62%}
+.cielo canvas{display:block;width:100%;height:100%}
+.estrella{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;
+  box-shadow:0 0 6px 1px #cfd8ff;opacity:.2;animation:titila var(--t) ease-in-out var(--d) infinite}
+@keyframes titila{50%{opacity:1;transform:scale(1.4)}}
+
+/* ====== ENTRADA CON FAROL (css/entrada-farol.css) ======
+   El nombre va con la misma tipografía de la invitación (Ephesis) en lugar de Great Vibes.
+   Ephesis tiene trazos que se salen de la caja: el padding evita que background-clip los recorte. */
+.ef-nombre{font-family:var(--script);font-size:clamp(3rem,13vw,4.4rem);line-height:1.35;padding:.12em .3em .22em}
+.ef-nombre small{font-family:var(--serif);font-size:max(.85rem,3.4vw);margin-top:.2rem}
+
+/* ====== BOTÓN MÚSICA ====== */
+.musica{position:fixed;right:1rem;bottom:1rem;z-index:20;width:48px;height:48px;border-radius:50%;
+  background:var(--farol);border:none;cursor:pointer;font-size:1.3rem;box-shadow:0 4px 14px rgba(0,0,0,.35);display:none}
+.musica.visible{display:block}
+
+
+/* ====== INVITACIÓN ====== */
+:root{
+  --oro-claro:#F6DC97;
+  --oro-texto:#7F5A17;   /* dorado oscuro: contraste 6:1 sobre blanco */
+  /* degradado dorado de la tarjeta, un punto más oscuro para que se lea bien sobre blanco */
+  --oro-grad:linear-gradient(175deg,#c08d2e 0%,#9c6e18 45%,#76510f 80%,#a97c26 100%);
+  --titulo:'Ephesis', cursive;           /* misma tipografía de siempre */
+  --mensaje:'Imperial Script', cursive;
+  --foco:#5B3F8C;
+}
+main{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:4rem 1.25rem 0}
+
+/* ====== TARJETA ACUARELA: un solo contenedor con toda la invitación ======
+   Crece con el contenido; los lienzos se adaptan a su alto real (nubes arriba,
+   torre y suelo abajo). Las medidas internas van en cqw (% del ancho de la tarjeta)
+   para que la composición sea la misma en 360 px y en escritorio. */
+.tarjeta{
+  position:relative;width:min(100%,420px);margin:0 auto;overflow:hidden;
+  border-radius:16px;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.5);
+  container-type:inline-size;color:var(--oro-texto);text-align:center;
+}
+.tarjeta > canvas{position:absolute;left:0;width:100%;display:block;pointer-events:none}
+.tarjeta > .ta-frente{z-index:3}
+/* arriba deja ver las nubes; a los lados, las enredaderas */
+.contenido{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;padding:47cqw 16cqw 0}
+.seccion{width:100%;display:flex;flex-direction:column;align-items:center}
+/* la confirmación va al final, a la izquierda de la torre */
+.seccion.final{width:calc(100% + 32cqw);margin:0 -16cqw;min-height:170cqw;justify-content:center;
+  padding:26cqw 36cqw 78cqw 12.5cqw}   /* abajo camina la chica hacia la torre */
+
+/* separador dorado entre secciones */
+.separador{position:relative;width:46%;height:1px;margin:10cqw auto;
+  background:linear-gradient(90deg,transparent,#d9b25e 30%,#d9b25e 70%,transparent)}
+.separador::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;
+  transform:translate(-50%,-50%) rotate(45deg);background:#fff;border:1.5px solid #c99a3b}
+
+/* ====== TEXTO ====== */
+.tarjeta p{line-height:1.7;font-size:max(13px,3.8cqw)}
+.oro,.script{background:var(--oro-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* Ephesis tiene trazos que se salen de la caja: el padding evita que background-clip los recorte */
+.script{font-family:var(--titulo);font-weight:400;line-height:1.35;padding:.12em .3em .22em}
+.titulo{font-size:max(2.5rem,13cqw);text-wrap:balance}
+.lugar h3,.aviso{text-wrap:balance}
+
+.hero h1{font-size:19cqw;line-height:1.15}
+/* MAR | 29 | DIC | 2026, todo del mismo tamaño (como estaba antes) */
+.fecha{display:flex;justify-content:center;align-items:center;margin-top:1.2rem;
+  font-size:max(1.05rem,5.6cqw);letter-spacing:.08em;line-height:1}
+.fecha span{padding:.15em .45em}
+.fecha span + span{border-left:1.5px solid #d9b25e}
+.hora-grande{margin-top:.75rem;font-size:max(1rem,4.4cqw)!important;letter-spacing:.05em}
+
+.mensaje{font-family:var(--mensaje);font-size:max(1.25rem,5.8cqw)!important;line-height:1.45!important;max-width:30ch;padding:0 3cqw;text-wrap:pretty}
+
+.cuenta{display:flex;justify-content:center;gap:2cqw;width:100%;margin-top:.4rem}
+.cuenta div{flex:1;max-width:19cqw;padding:2.6cqw .5cqw;border-radius:50% 50% 8px 8px;border:1.5px solid #d9b25e;background:#fffaf0}
+.cuenta b{display:block;font-size:max(1.3rem,7cqw);font-weight:400;line-height:1.3;font-variant-numeric:tabular-nums}
+.cuenta small{font-size:max(11px,2.9cqw)}
+.agendar{margin-top:6cqw;padding-top:4cqw;border-top:1px solid #efdcae;width:100%}
+.agendar p{font-size:max(12.5px,3.4cqw)}
+
+.lugar h3{font-weight:400;font-size:max(1.05rem,5cqw);line-height:1.3;margin-bottom:.2rem}
+.lugar .hora{margin:.1rem 0 .3rem}
+
+.detalles{gap:6cqw}
+.detalle{display:flex;flex-direction:column;align-items:center}
+.detalle-icono{height:11cqw;display:flex;align-items:center;justify-content:center;gap:1.6cqw;margin-bottom:1.2cqw}
+.ico-ropa{display:block;width:10cqw;height:10cqw;background:var(--oro-grad);
+  -webkit-mask:var(--img) center/contain no-repeat;mask:var(--img) center/contain no-repeat}
+.ico-vestido{--img:url("../assets/vestido.png")}
+.ico-traje{--img:url("../assets/traje.png")}
+.ico-sobre{--img:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='black' stroke-width='3.2' stroke-linejoin='round' stroke-linecap='round'><rect x='6' y='14' width='52' height='36' rx='4'/><path d='M7 16l25 20 25-20M7 48l18-16M57 48L39 32'/></svg>");width:11cqw;height:11cqw}
+.muestras span{width:5.4cqw;height:5.4cqw;border-radius:50%;background:var(--c);
+  box-shadow:0 0 0 2px #fff,0 0 0 3px #d9b25e,0 2px 6px rgba(0,0,0,.18)}
+.detalle h3{font-weight:400;font-size:max(1rem,4.6cqw);line-height:1.25}
+.tarjeta .detalle p{line-height:1.4}
+.aviso{font-size:max(14px,4.3cqw)!important;line-height:1.8!important}
+
+/* ====== BOTÓN ORO ====== */
+.boton{
+  position:relative;overflow:hidden;isolation:isolate;
+  display:inline-flex;align-items:center;justify-content:center;gap:.6em;
+  margin-top:1rem;padding:.95em 1.7em;max-width:100%;
+  border:none;border-radius:999px;cursor:pointer;text-decoration:none;
+  font-family:var(--serif);font-size:max(11px,2.9cqw);letter-spacing:.14em;text-transform:uppercase;line-height:1.3;
+  color:#1a1408;
+  background:linear-gradient(135deg,#f5e6b8 0%,#c9a55c 50%,#8a6a2f 100%);
+  box-shadow:0 10px 30px -10px rgba(201,165,92,.6), inset 0 1px 0 rgba(255,255,255,.6);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s;
+  -webkit-tap-highlight-color:transparent;
+}
+.boton svg{width:1.3em;height:1.3em;flex:none}
+.boton::after{ /* destello de luz: pasa solo cada pocos segundos (en celular no hay hover) */
+  content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;z-index:-1;
+  background:linear-gradient(110deg,transparent,rgba(255,255,255,.75),transparent);
+  transform:skewX(-20deg);animation:destello 4.5s ease-in-out infinite;
+}
+@keyframes destello{0%,70%{left:-120%}100%{left:140%}}
+.boton:hover{transform:translateY(-3px);box-shadow:0 18px 40px -12px rgba(201,165,92,.8), inset 0 1px 0 rgba(255,255,255,.6)}
+.boton:active{transform:translateY(0) scale(.98)}
+/* foco visible: morado sobre blanco (contraste alto) */
+.boton:focus-visible{outline:3px solid var(--foco);outline-offset:3px}
+.final .boton{padding:.9em 1.2em;letter-spacing:.08em}
+.musica:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* ====== PIE DE PÁGINA ====== */
+.pie{min-height:88vh;min-height:88svh;padding-top:3rem;text-align:center;color:var(--oro-claro)}
+.pie-nombre{font-family:var(--script);font-size:clamp(3rem,13vw,4.4rem);line-height:1.35;padding:.1em .3em .2em;
+  background:linear-gradient(175deg,#fff1c4 0%,#f0c968 45%,#c8902c 80%,#e9bb5c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 12px rgba(232,176,74,.55))}
+.pie-fecha{letter-spacing:.3em;font-size:.95rem;opacity:.8;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+
+/* ====== RESPONSIVO ====== */
+@media (max-width:520px){
+  main{padding:2.5rem .9rem 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01ms!important}
+}
